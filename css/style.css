@@ -1,0 +1,533 @@
+/* ============================================================
+   1) RESET BÁSICO
+   Eliminamos los márgenes y espacios que agrega el navegador
+   por defecto y hacer más sencillo el cálculo de los tamaños.
+   ============================================================ */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* El padding y borde no aumentan el tamaño de la caja */
+}
+
+body{
+    font-family: "Poppins", sans-serif;
+    line-height: 1.5;
+    color: black;
+    background: #f5f1e8;
+}
+
+/* Utilizamos Bebas Neue solamente para los títulos */
+h1, h2, h3{
+    font-family: "Bebas Neue", sans-serif;
+}
+
+/* Clase reutilizable que limita el ancho y centra el contenido */
+.contenedor{
+    max-width: 1100px;
+    margin: 0 auto; /* auto a los costados centra el contenedor */
+    padding: 0 20px;
+}
+
+/* ============================================================
+   2) HEADER Y MENÚ DE NAVEGACIÓN
+   Flexbox permite colocar el logo a la izquierda y
+   el menú de navegación a la derecha.
+   ============================================================ */
+
+header{
+    background: black;
+    color:white;
+    padding: 15px 0;
+}
+
+.barra-nav{
+    display: flex;
+    justify-content: space-between;   /* Logo y menú en extremos opuestos */
+    align-items: center;             /* Los centra verticalmente */
+    flex-wrap: wrap;                /* Permite bajar elementos si no hay espacio */
+    gap: 15px;
+}
+
+.logo{
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Cambiamos solamente el color de la parte dentro del <span> */
+.logo span{
+    color: #F2B705;
+}
+
+/* Flex coloca horizontalmente los elementos <li> del menú */
+.menu{
+    display: flex;
+    gap: 20px;
+    list-style: none; /* Elimina las viñetas de la lista */
+}
+
+.menu a{
+    color: white;
+    text-decoration: none; /* Elimina el subrayado de los enlaces */
+}
+
+.menu a:hover{
+    color: #FFD34D;
+}
+
+/* ============================================================
+   3) BANNER PRINCIPAL
+   Presentación inicial de MusicWorld.
+   ============================================================ */
+
+.banner{
+    background: #242424;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.banner h1{
+    color: yellow;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+
+/* Botón reutilizable para enlaces destacados */
+.boton{
+    display: inline-block;
+    margin-top: 20px;
+    background: #ffd34d;
+    color: #222;
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.boton:hover{
+    background: #D99F00;
+}
+
+/* ============================================================
+   4) CONTENIDO PRINCIPAL
+   Espaciado general y títulos de las diferentes secciones.
+   ============================================================ */
+
+
+main{
+    padding-bottom: 50px;
+}
+
+
+.titulo-seccion{
+    text-align: center;
+    margin: 50px 0 30px;
+    font-size: 28px;
+}
+
+/* ============================================================
+   5) PRODUCTOS
+   Utilizamos Flexbox para distribuir las tarjetas.
+
+   flex-wrap: wrap permite que las tarjetas pasen a una nueva
+   fila automáticamente cuando no existe suficiente espacio.
+   ============================================================ */
+
+
+.grilla-productos{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;                  /* Separación entre tarjetas */
+    justify-content: center;   /* Centra las tarjetas horizontalmente */   
+}
+
+.card{
+    flex: 0 1 480px;
+    background: white;
+    border: 1px solid #DDD8CE;
+    border-radius: 8px;
+    overflow: hidden;            /* Recorta la imagen respetando las esquinas */
+    display: flex;
+    flex-direction: column;      /* Imagen arriba y contenido debajo */
+}
+
+/* Al pasar el mouse, la tarjeta sube ligeramente y genera sombra */
+.card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card img{
+    width: 100%;
+    height: 240px;
+    object-fit: cover; /* Ajusta la imagen sin deformarla */
+    display: block;
+}
+
+.card-info{
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1; /* Ocupa el espacio disponible dentro de la tarjeta */
+}
+
+.categoria{
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #2F8F83;
+    letter-spacing: 1px;
+}
+
+/*
+   El h3 también utiliza Flexbox.
+   justify-content centra horizontalmente.
+   align-items centra verticalmente.
+*/
+
+.card h3{
+    font-size: 18px;
+    line-height: 1.3;
+    min-height: 80px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    margin: 0;
+}
+
+.card p{
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.precio{
+    font-size: 20px;
+    font-weight: bold;
+    color: #1F6F66;
+    margin-top: auto;   /* Empuja el precio hacia la parte inferior de la tarjeta */        
+}
+
+.card button{
+    background: black;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family:"Poppins", sans-serif;
+    transition: background 0.2s; /* Suaviza el cambio de color */
+}
+
+.card button:hover{
+    background: #F2B705;
+    color: black
+}
+
+/* ============================================================
+   6) RESEÑAS
+   En esta sección utilizamos CSS GRID en lugar de Flexbox.
+
+   repeat(3, 1fr) crea tres columnas del mismo tamaño.
+   1fr representa una fracción del espacio disponible.
+   ============================================================ */
+
+
+.grillas-resenas{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.resena{
+    background: #FFFFFF;
+    border: 1px solid #DDD8CE;
+    border-radius: 8px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s; /* Suaviza tanto el movimiento como la aparición de la sombra */
+}
+
+.resena:hover{
+    transform: translateY(-4px); /* Mueve la tarjeta 4px hacia arriba */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.estrellas{
+    color: #F2B705;
+    margin-bottom: 15px;
+}
+
+.resena p{
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.resena h3{
+    font-size: 18px;
+    color: #1F6F66;
+}
+
+/* ============================================================
+   7) SECCIÓN DE CONTACTO
+   Nuevamente usamos Flexbox.
+
+   Los datos y el mapa se muestran uno al lado del otro.
+   flex-wrap permite que se acomoden en diferentes filas
+   cuando el espacio disponible disminuye.
+   ============================================================ */
+
+
+.bloque-contacto{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: stretch; /* Hace que ambas columnas tengan alturas similares */
+}
+
+.datos-contacto{
+    flex: 1 1 320px;          
+    background: white;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.datos-contacto h3{
+    font-size: 20px;
+    color: black;
+    margin-bottom: 10px;
+}
+
+.datos-contacto ul{
+    list-style: none; /* Elimina las viñetas */
+    margin-bottom: 25px;
+}
+
+.datos-contacto li{
+    padding: 6px 0;
+}
+
+.datos-contacto li i{
+    color: #D99F00;
+    width: 22px;
+}
+
+.datos-contacto a{
+    color: #222;
+    text-decoration: none;
+}
+
+.datos-contacto a:hover{
+    color: #2F8F83;
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   8) FORMULARIO DE CONTACTO
+   El formulario utiliza Flexbox en dirección vertical para
+   colocar los diferentes campos uno debajo del otro.
+   ============================================================ */
+
+
+/* Limita el ancho del formulario y lo centra */
+
+.contenedor-formulario{
+    max-width: 750px;
+    margin: 50px auto 0;
+}
+
+.titulo-formulario{
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.texto-formulario{
+    text-align: center;
+    margin-bottom: 25px;
+    color: #6B6B6B;
+}
+
+.form-contacto{
+    background: #FFFFFF;
+    border: 1px solid #DDD8CE;
+    border-radius: 8px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column; /* Los campos quedan uno debajo del otro */
+    gap: 20px;
+}
+
+/*
+   Cada campo contiene un label y un input/textarea.
+   Flex-direction: column coloca el label encima del campo.
+*/
+
+.campo{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo label{
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo input,
+.campo textarea{
+    width: 100%;
+    padding: 12px;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    color: #181818;
+    background: #F5F1E8;
+    border: 1px solid #DDD8CE;
+    border-radius: 5px;
+}
+
+/*
+   :focus se activa cuando el usuario selecciona
+   un input o textarea para escribir.
+*/
+
+.campo input:focus,
+.campo textarea:focus{
+    outline: none;
+    border-color: #F2B705;
+}
+
+.campo textarea{
+    resize: vertical; /* Permite cambiar solamente la altura del textarea */
+}
+
+.form-contacto button{
+    background: #181818;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 13px 25px;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.form-contacto button:hover{
+    background: #F2B705;
+    color: #181818;
+}
+
+/* ============================================================
+   9) MAPA
+   El mapa comparte el espacio de la sección de contacto.
+   El iframe ocupa el 100% del contenedor.
+   ============================================================ */
+
+
+.mapa{
+    flex: 1 1 420px;
+    min-height: 340px;
+    border-radius: 8px;
+    overflow: hidden; /* Recorta el mapa para respetar las esquinas redondeadas */        
+    border: 1px solid #DDD8CE;
+}
+
+.mapa iframe{
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    border: 0;  /* Elimina el borde propio del iframe */               
+    display: block;
+}
+
+/* ============================================================
+   10) FOOTER
+   Flexbox distribuye el contenido en columnas.
+   flex-wrap permite reorganizarlas cuando disminuye el ancho.
+   ============================================================ */
+
+
+footer{
+    background: #222;
+    color: #DDD;
+    padding: 40px 0 20px;
+}
+
+.footer-columnas{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.columna{
+    flex: 1 1 250px;          
+}
+
+.columna h4{
+    color: white;
+    margin-bottom: 12px;
+}
+
+.columna ul{
+    list-style: none;
+}
+
+.columna a{
+    color: #DDD;
+    text-decoration: none;
+}
+
+.columna a:hover{
+    color: #FFD34D;
+}
+
+/* Los iconos de las redes sociales quedan en una fila */
+.redes{
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+/*
+   Cada enlace tiene el mismo ancho y alto.
+   border-radius: 50% lo convierte en un círculo.
+
+   Flexbox centra el icono horizontal y verticalmente.
+*/
+
+.redes a{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+.redes a:hover{
+    background: #2F8F83;
+    color: white;
+}
+
+/* Línea y texto final de copyright */
+.copyright{
+    text-align: center;
+    border-top: 1px solid #444;
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 14px;
+}

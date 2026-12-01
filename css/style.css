@@ -15,6 +15,9 @@ body{
     line-height: 1.5;
     color: black;
     background: #f5f1e8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Utilizamos Bebas Neue solamente para los títulos */
@@ -118,6 +121,8 @@ header{
 
 main{
     padding-bottom: 50px;
+    flex: 1;
+    width: 100%;
 }
 
 
@@ -213,7 +218,8 @@ main{
     margin-top: auto;   /* Empuja el precio hacia la parte inferior de la tarjeta */        
 }
 
-.card button{
+.card button,
+.card .boton-catalogo{
     background: black;
     color: white;
     border: none;
@@ -223,11 +229,14 @@ main{
     font-size: 14px;
     font-family:"Poppins", sans-serif;
     transition: background 0.2s; /* Suaviza el cambio de color */
+    text-decoration: none;
+    text-align: center;
 }
 
-.card button:hover{
+.card button:hover,
+.card .boton-catalogo:hover{
     background: #F2B705;
-    color: black
+    color: black;
 }
 
 /* ============================================================
@@ -531,3 +540,209 @@ footer{
     padding-top: 15px;
     font-size: 14px;
 }
+
+/* ============================================================
+   11) CATÁLOGO DE PRODUCTOS
+   Reutilizamos los estilos de las tarjetas originales,
+   modificando su tamaño para mostrar tres productos por fila.
+   ============================================================ */
+
+.grilla-catalogo .card{
+    flex: 0 1 320px;
+}
+
+/* Mostramos la portada completa sin recortarla */
+
+.grilla-catalogo .card img{
+    object-fit: contain;
+    padding: 15px;
+}
+
+/* Eliminamos la altura mínima de los títulos */
+
+.grilla-catalogo .card h3{
+    min-height: auto;
+}
+
+/* Centramos el nombre del artista */
+
+.grilla-catalogo .artista{
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ============================================================
+   ICONO DEL CARRITO EN EL HEADER
+   El numerito es un circulo amarillo al lado del icono.
+   ============================================================ */
+
+.contador {
+    background: #F2B705;
+    color: #222;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 7px;
+    margin-left: 4px;
+}
+
+
+/* ============================================================
+   PAGINA FINALIZAR COMPRA
+   Utilizamos Flexbox para distribuir el resumen del carrito
+   a la izquierda y los datos del comprador a la derecha.
+   ============================================================ */
+
+.bloque-checkout{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+/* Estilos compartidos por ambas columnas */
+
+.resumen-carrito,
+.formulario-compra{
+    flex: 1 1 320px;
+    background: white;
+    border: 1px solid #DDD8CE;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.resumen-carrito h2,
+.formulario-compra h2{
+    color: #1F6F66;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+/* ============================================================
+   PRODUCTOS DEL CARRITO
+   Cada fila contiene el nombre, la cantidad, el precio
+   y un boton para eliminar el producto.
+   ============================================================ */
+
+.item-carrito{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #EEE;
+}
+
+/* El nombre ocupa el espacio disponible de la fila */
+
+.item-nombre{
+    flex: 1;
+}
+
+.item-precio{
+    font-weight: bold;
+}
+
+/* Boton para eliminar un producto */
+
+.item-carrito button{
+    background: none;
+    border: none;
+    color: #C94F4F;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Mensaje cuando el carrito se encuentra vacio */
+
+.carrito-vacio a{
+    color: #2F8F83;
+}
+
+/* Importe total de la compra */
+
+.total{
+    font-size: 22px;
+    font-weight: bold;
+    margin: 20px 0 15px;
+    color: #1F6F66;
+}
+
+/* Boton para vaciar el carrito */
+
+.boton-secundario{
+    background: none;
+    border: 1px solid #C94F4F;
+    color: #C94F4F;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: "Poppins", sans-serif;
+}
+
+.boton-secundario:hover{
+    background: #C94F4F;
+    color: white;
+}
+
+/* ============================================================
+   DATOS DEL COMPRADOR
+   Estilos de los campos y del boton de confirmacion.
+   ============================================================ */
+
+.formulario-compra label{
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.formulario-compra input{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #CCC;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: "Poppins", sans-serif;
+}
+
+.formulario-compra input:focus{
+    outline: none;
+    border-color: #F2B705;
+}
+
+.formulario-compra .boton{
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Botones de cantidad deshabilitados */
+
+.control-cantidad .btn-cantidad:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   DISEÑO RESPONSIVO - SECCIÓN DE CONTACTO
+   En pantallas pequeñas, los datos de contacto, el mapa
+   y el formulario se muestran uno debajo del otro.
+   ============================================================ */
+
+@media (max-width: 768px){
+
+    .bloque-contacto{
+        flex-direction: column;
+    }
+
+    .datos-contacto,
+    .mapa{
+        flex: 1 1 auto;
+    }
+
+    .contenedor-formulario{
+        width: 100%;
+    }
+}
+
